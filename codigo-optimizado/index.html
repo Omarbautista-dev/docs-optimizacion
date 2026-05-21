@@ -1,0 +1,990 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación de optimización usando SonarQube for IDE, VisualVM e IntelliJ IDEA">
+      
+      
+        <meta name="author" content="Omar Bautista and John Villar">
+      
+      
+      
+        <link rel="prev" href="../codigo-sin-optimizar/">
+      
+      
+        <link rel="next" href="../comparativa/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Código optimizado - Optimización de Código - LenguajesAutomatasFX</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#codigo-optimizado" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Optimización de Código - LenguajesAutomatasFX" class="md-header__button md-logo" aria-label="Optimización de Código - LenguajesAutomatasFX" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Optimización de Código - LenguajesAutomatasFX
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Código optimizado
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../proyecto/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Proyecto
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../herramientas/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Herramientas utilizadas
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../analisis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Análisis realizado
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../codigo-sin-optimizar/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Código sin optimizar
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Código optimizado
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../comparativa/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Comparativa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conclusion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Conclusión
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Optimización de Código - LenguajesAutomatasFX" class="md-nav__button md-logo" aria-label="Optimización de Código - LenguajesAutomatasFX" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Optimización de Código - LenguajesAutomatasFX
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas utilizadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis realizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codigo-sin-optimizar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Código sin optimizar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Código optimizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparativa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="codigo-optimizado">Código optimizado</h1>
+<p>En esta sección se documentan las optimizaciones aplicadas al proyecto <strong>LenguajesAutomatasFX</strong> después del análisis realizado con SonarQube for IDE, IntelliJ IDEA y VisualVM.</p>
+<p>Las optimizaciones aplicadas no cambiaron el funcionamiento del programa, sino que mejoraron su estructura interna, legibilidad y mantenibilidad.</p>
+<hr />
+<h1 id="metodos-de-optimizacion-utilizados">Métodos de optimización utilizados</h1>
+<p>Durante el proceso se aplicaron los siguientes métodos de optimización:</p>
+<table>
+<thead>
+<tr>
+<th>Método de optimización</th>
+<th>Aplicación en el proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimización de mirilla</td>
+<td>Eliminación de código redundante, comentarios innecesarios y literales repetidos</td>
+</tr>
+<tr>
+<td>Optimización local</td>
+<td>Mejora de métodos específicos sin modificar todo el sistema</td>
+</tr>
+<tr>
+<td>Optimización global</td>
+<td>Reorganización de métodos y reducción de duplicación</td>
+</tr>
+<tr>
+<td>Reducción de costos de ejecución</td>
+<td>Reemplazo de estructuras ineficientes y mejor manejo de objetos temporales</td>
+</tr>
+<tr>
+<td>Refactorización</td>
+<td>División de métodos grandes en métodos más pequeños</td>
+</tr>
+<tr>
+<td>Encapsulamiento parcial</td>
+<td>Reducción de acceso directo y mejor organización de responsabilidades</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="1-optimizacion-de-generadorcuadruplosjava">1. Optimización de <code>GeneradorCuadruplos.java</code></h1>
+<h2 id="problema-detectado">Problema detectado</h2>
+<p>El archivo utilizaba un contador estático mutable:</p>
+<pre><code class="language-java">static int tempCount = 1;
+</code></pre>
+<p>Esto podía generar problemas si el método se ejecutaba varias veces, ya que el contador pertenecía a la clase y no a una ejecución específica.</p>
+<h2 id="codigo-optimizado_1">Código optimizado</h2>
+<pre><code class="language-java">private static final class ContadorTemporal {
+    private int valor = 1;
+
+    private String siguiente() {
+        return &quot;T&quot; + valor++;
+    }
+}
+</code></pre>
+<p>También se modificó el método <code>generar()</code>:</p>
+<pre><code class="language-java">public static List&lt;Cuadruplo&gt; generar(Nodo raiz) {
+    List&lt;Cuadruplo&gt; lista = new ArrayList&lt;&gt;();
+
+    if (raiz == null) {
+        return lista;
+    }
+
+    ContadorTemporal contador = new ContadorTemporal();
+    recorrer(raiz, lista, contador);
+
+    return lista;
+}
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado">Método de optimización utilizado</h2>
+<p><strong>Optimización local</strong> y <strong>reducción de costos de ejecución</strong>.</p>
+<h2 id="beneficio">Beneficio</h2>
+<ul>
+<li>Se eliminó el estado global mutable.</li>
+<li>Cada generación de cuádruplos usa su propio contador.</li>
+<li>El código es más seguro y más fácil de mantener.</li>
+<li>Se corrigió la indentación detectada por SonarQube.</li>
+</ul>
+<hr />
+<h1 id="2-optimizacion-de-metodos-repetidos-en-menucontrollerjava">2. Optimización de métodos repetidos en <code>MenuController.java</code></h1>
+<h2 id="problema-detectado_1">Problema detectado</h2>
+<p>Los métodos <code>generarPrefija()</code>, <code>generarInfija()</code> y <code>generarPostfija()</code> repetían la misma estructura de código.</p>
+<h2 id="codigo-sin-optimizar">Código sin optimizar</h2>
+<pre><code class="language-java">try {
+    tablaPasos.setItems(FXCollections.observableArrayList(
+            ConversorInfijaPostfija.convertirConPasos(obtenerExpresionValidada())
+    ));
+} catch (Exception e) {
+    alerta(&quot;Error en postfija: &quot; + e.getMessage());
+}
+</code></pre>
+<h2 id="codigo-optimizado_2">Código optimizado</h2>
+<pre><code class="language-java">@FXML
+private void generarPrefija() {
+    cargarPasos(ConversorInfijaPrefija::convertirConPasos, &quot;Error en prefija: &quot;);
+}
+
+@FXML
+private void generarInfija() {
+    cargarPasos(ConversorInfija::obtenerPasos, &quot;Error en infija: &quot;);
+}
+
+@FXML
+private void generarPostfija() {
+    cargarPasos(ConversorInfijaPostfija::convertirConPasos, &quot;Error en postfija: &quot;);
+}
+
+private void cargarPasos(Function&lt;String, List&lt;PasoConversion&gt;&gt; conversor, String mensajeError) {
+    try {
+        String expresion = obtenerExpresionValidada();
+
+        if (expresion == null) {
+            return;
+        }
+
+        tablaPasos.setItems(FXCollections.observableArrayList(conversor.apply(expresion)));
+
+    } catch (Exception e) {
+        alerta(mensajeError + e.getMessage());
+    }
+}
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_1">Método de optimización utilizado</h2>
+<p><strong>Optimización global</strong> y <strong>refactorización</strong>.</p>
+<h2 id="beneficio_1">Beneficio</h2>
+<ul>
+<li>Se eliminó código duplicado.</li>
+<li>Se centralizó la lógica repetida.</li>
+<li>Los métodos quedaron más cortos.</li>
+<li>Se redujo la complejidad del controlador.</li>
+</ul>
+<hr />
+<h1 id="3-uso-de-constantes-para-literales-repetidos">3. Uso de constantes para literales repetidos</h1>
+<h2 id="problema-detectado_2">Problema detectado</h2>
+<p>SonarQube detectó literales duplicados como:</p>
+<ul>
+<li><code>"Variables"</code></li>
+<li><code>"Funciones"</code></li>
+<li><code>"Control"</code></li>
+<li><code>"Expresiones"</code></li>
+<li><code>"Decisión"</code></li>
+<li><code>"#351431"</code></li>
+<li><code>"#cddddd"</code></li>
+</ul>
+<h2 id="codigo-optimizado_3">Código optimizado</h2>
+<pre><code class="language-java">private static final String CAT_VARIABLES = &quot;Variables&quot;;
+private static final String CAT_FUNCIONES = &quot;Funciones&quot;;
+private static final String CAT_CONTROL = &quot;Control&quot;;
+private static final String CAT_EXPRESIONES = &quot;Expresiones&quot;;
+private static final String CAT_DECISION = &quot;Decisión&quot;;
+
+private static final String COLOR_PRINCIPAL = &quot;#351431&quot;;
+private static final String COLOR_NODO = &quot;#cddddd&quot;;
+private static final String COLOR_PUSH = &quot;#1e3a5f&quot;;
+private static final String COLOR_OPERACION = &quot;#6b21a8&quot;;
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_2">Método de optimización utilizado</h2>
+<p><strong>Optimización de mirilla</strong> y <strong>refactorización</strong>.</p>
+<h2 id="beneficio_2">Beneficio</h2>
+<ul>
+<li>Se redujo la duplicación.</li>
+<li>El mantenimiento es más sencillo.</li>
+<li>Si se cambia un texto o color, solo se modifica en un lugar.</li>
+<li>Mejora la legibilidad del código.</li>
+</ul>
+<hr />
+<h1 id="4-reemplazo-de-systemerr-por-logger">4. Reemplazo de <code>System.err</code> por <code>Logger</code></h1>
+<h2 id="problema-detectado_3">Problema detectado</h2>
+<p>SonarQube detectó el uso de <code>System.err</code> dentro de <code>MenuController.java</code>.</p>
+<h2 id="codigo-sin-optimizar_1">Código sin optimizar</h2>
+<pre><code class="language-java">System.err.println(&quot;Error al leer: &quot; + archivo.getName());
+</code></pre>
+<h2 id="codigo-optimizado_4">Código optimizado</h2>
+<pre><code class="language-java">private static final Logger LOGGER = Logger.getLogger(MenuController.class.getName());
+</code></pre>
+<pre><code class="language-java">LOGGER.log(Level.WARNING, &quot;Error al leer: {0}&quot;, archivo.getName());
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_3">Método de optimización utilizado</h2>
+<p><strong>Refactorización</strong> y <strong>mejora de mantenibilidad</strong>.</p>
+<h2 id="beneficio_3">Beneficio</h2>
+<ul>
+<li>Mejor manejo de errores.</li>
+<li>Mayor control sobre mensajes.</li>
+<li>Código más profesional.</li>
+<li>Mejor preparación para futuras mejoras.</li>
+</ul>
+<hr />
+<h1 id="5-division-del-metodo-analizarlinea">5. División del método <code>analizarLinea()</code></h1>
+<h2 id="problema-detectado_4">Problema detectado</h2>
+<p>El método <code>analizarLinea()</code> concentraba demasiadas validaciones en un solo bloque.</p>
+<h2 id="codigo-optimizado_5">Código optimizado</h2>
+<pre><code class="language-java">private void analizarLinea(String linea, Map&lt;String, Integer&gt; conteos) {
+    if (debeIgnorarse(linea)) {
+        return;
+    }
+
+    analizarClases(linea, conteos);
+    analizarVariables(linea, conteos);
+    analizarConstantes(linea, conteos);
+    analizarExpresiones(linea, conteos);
+    analizarAsignaciones(linea, conteos);
+    analizarDecisionYControl(linea, conteos);
+    analizarIterativas(linea, conteos);
+    analizarFunciones(linea, conteos);
+    analizarEstructuras(linea, conteos);
+    analizarSecuenciales(linea, conteos);
+}
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_4">Método de optimización utilizado</h2>
+<p><strong>Optimización global</strong> y <strong>refactorización por separación de responsabilidades</strong>.</p>
+<h2 id="beneficio_4">Beneficio</h2>
+<ul>
+<li>Se redujo la complejidad cognitiva.</li>
+<li>Cada método tiene una responsabilidad específica.</li>
+<li>El código es más fácil de probar.</li>
+<li>La función de conteo quedó más ordenada.</li>
+</ul>
+<hr />
+<h1 id="6-division-de-la-logica-de-dibujo-del-arbol">6. División de la lógica de dibujo del árbol</h1>
+<h2 id="problema-detectado_5">Problema detectado</h2>
+<p>El dibujo del árbol mezclaba lógica de cálculo, líneas, nodos y estilos dentro del mismo método.</p>
+<h2 id="codigo-optimizado_6">Código optimizado</h2>
+<pre><code class="language-java">private void dibujarNodoMejorado(Nodo nodo, double x, double y, double separacion) {
+    if (nodo == null) {
+        return;
+    }
+
+    double nuevaSeparacion = Math.max(separacion / 1.7, 45);
+
+    dibujarConexionIzquierda(nodo, x, y, separacion, nuevaSeparacion);
+    dibujarConexionDerecha(nodo, x, y, separacion, nuevaSeparacion);
+    dibujarNodoVisual(nodo, x, y);
+}
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_5">Método de optimización utilizado</h2>
+<p><strong>Refactorización</strong> y <strong>optimización global</strong>.</p>
+<h2 id="beneficio_5">Beneficio</h2>
+<ul>
+<li>Se separó la lógica de dibujo.</li>
+<li>El código es más claro.</li>
+<li>Se reutilizan colores definidos como constantes.</li>
+<li>Es más fácil modificar la apariencia del árbol.</li>
+</ul>
+<hr />
+<h1 id="7-division-de-la-animacion-de-codigo-p">7. División de la animación de Código P</h1>
+<h2 id="problema-detectado_6">Problema detectado</h2>
+<p>El método <code>animarCodigoP()</code> realizaba varias tareas: calcular altura, crear bloques, animar instrucciones, animar datos y procesar operaciones.</p>
+<h2 id="codigo-optimizado_7">Código optimizado</h2>
+<pre><code class="language-java">private void animarCodigoP(List&lt;InstruccionP&gt; instrucciones) {
+    SequentialTransition secuencia = new SequentialTransition();
+
+    final int[] indexInstruccion = {0};
+    final int[] indexDato = {0};
+
+    int altoNecesario = calcularAltoPanelCodigoP(instrucciones.size());
+    ajustarPanelesCodigoP(altoNecesario);
+
+    for (InstruccionP instruccion : instrucciones) {
+        agregarAnimacionInstruccion(secuencia, instruccion, indexInstruccion);
+
+        if (instruccion.instruccion.startsWith(&quot;PUSH&quot;)) {
+            agregarAnimacionPush(secuencia, instruccion, indexDato, altoNecesario);
+        }
+
+        if (esOperacionCodigoP(instruccion.instruccion)) {
+            secuencia.getChildren().add(
+                    crearPausaOperacion(instruccion.instruccion, indexDato, altoNecesario)
+            );
+        }
+
+        indexInstruccion[0]++;
+    }
+
+    secuencia.play();
+}
+</code></pre>
+<h2 id="metodo-de-optimizacion-utilizado_6">Método de optimización utilizado</h2>
+<p><strong>Refactorización</strong> y <strong>reducción de complejidad cognitiva</strong>.</p>
+<h2 id="beneficio_6">Beneficio</h2>
+<ul>
+<li>El método principal quedó más legible.</li>
+<li>La lógica se dividió en métodos específicos.</li>
+<li>Se facilita el mantenimiento.</li>
+<li>Se redujo la complejidad visual del código.</li>
+</ul>
+<hr />
+<h1 id="evidencia-despues-de-la-optimizacion">Evidencia después de la optimización</h1>
+<h2 id="captura-de-sonarqube-despues-de-optimizar">Captura de SonarQube después de optimizar</h2>
+<p><img alt="SonarQube después de optimizar" src="../img/dp1.png" />
+<img alt="SonarQube después de optimizar" src="../img/dp2.png" />
+<img alt="SonarQube después de optimizar" src="../img/dp3.png" />
+<img alt="SonarQube después de optimizar" src="../img/dp4.png" /></p>
+<h2 id="interpretacion">Interpretación</h2>
+<p>Después de aplicar las optimizaciones, SonarQube mostró <strong>62 issues en 19 archivos</strong>.</p>
+<p>Aunque todavía existen advertencias pendientes, el proyecto ya presenta mejoras en:</p>
+<ul>
+<li>reducción de duplicación en <code>MenuController.java</code></li>
+<li>mejor organización de métodos</li>
+<li>eliminación de estado global mutable en <code>GeneradorCuadruplos.java</code></li>
+<li>uso de constantes</li>
+<li>mejor manejo de errores con <code>Logger</code></li>
+</ul>
+<hr />
+<h1 id="resultado-general">Resultado general</h1>
+<p>Las optimizaciones aplicadas mejoraron la estructura interna del proyecto sin alterar su funcionamiento principal.</p>
+<p>El programa conserva sus funciones, pero ahora el código es:</p>
+<ul>
+<li>más ordenado</li>
+<li>más mantenible</li>
+<li>más fácil de leer</li>
+<li>menos repetitivo</li>
+<li>mejor preparado para futuras mejoras</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
